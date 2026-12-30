@@ -3,37 +3,81 @@
 
 ## Overview
 
-This project demonstrates how to deploy a containerized 2048 game application on Amazon EKS using AWS Fargate and Kubernetes. The application is exposed externally using an AWS Application Load Balancer managed by the AWS Load Balancer Controller.
+This project demonstrates how to deploy a containerized 2048 game application on Amazon EKS using AWS Fargate and Kubernetes. The application is exposed externally using an AWS Application Load Balancer.
 
 ## Technologies Used
 
-- AWS (`ap-south-1` / Mumbai)
+- AWS
 - Amazon EKS
 - AWS Fargate
 - Kubernetes
 - Docker
-- `kubectl`
-- `eksctl`
+- kubectl
+- eksctl
 - Helm
 - AWS Load Balancer Controller
 
 ## Architecture
 
-1. Create an Amazon EKS Fargate cluster (`demo-cluster`).
-2. Configure a Fargate profile for the `game-2048` namespace.
-3. Create the `game-2048` Kubernetes namespace.
-4. Deploy 2 replicas of the 2048 container (`public.ecr.aws/l6m2t8p7/docker-2048:latest`) via a Kubernetes Deployment.
-5. Expose the Pods internally via a Kubernetes `NodePort` Service (`service-2048`).
-6. Configure OIDC, IAM policy/role, Helm controller, and ALB Ingress (`ingress-2048`).
-7. Access the game through the generated ALB endpoint.
+1. Create an Amazon EKS cluster.
+2. Configure a Fargate profile.
+3. Create a Kubernetes namespace.
+4. Deploy the 2048 application using Kubernetes Deployment.
+5. Expose the application using a Kubernetes Service.
+6. Configure Ingress and AWS Load Balancer Controller.
+7. Access the application through the ALB endpoint.
 
 ## Project Structure
 
 ```text
 .
-├── namespace.yaml
 ├── deployment.yaml
 ├── service.yaml
+├── namespace.yaml
 ├── ingress.yaml
 ├── eks-2048-steps.md
 └── README.md
+```
+
+## Kubernetes Resources
+
+| File | Description |
+|---|---|
+| namespace.yaml | Creates the application namespace |
+| deployment.yaml | Deploys application Pods |
+| service.yaml | Exposes the application |
+| ingress.yaml | Configures external access |
+
+## Deployment Guide
+
+Prerequisites:
+- AWS CLI
+- kubectl
+- eksctl
+- Helm
+- AWS account with required permissions
+
+For complete setup and deployment commands, follow the [Deployment Guide](eks-2048-steps.md).
+
+## Access Application
+
+After successful deployment, get the ALB endpoint using:
+
+```bash
+kubectl get ingress -n game-2048
+```
+
+Open the generated ALB address in your browser to access the 2048 game.
+
+## Cleanup
+
+Delete the AWS and Kubernetes resources after completing the project to avoid unnecessary charges. Follow the cleanup commands in the deployment guide.
+
+## Author
+
+Ayaan Shaikh
+
+GitHub:https://github.com/Ayaan-shaikh22
+
+LinkedIn:https://www.linkedin.com/in/ayaan-shaikh-bba627368
+'@ | Set-Content -Encoding UTF8 README.md
